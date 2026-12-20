@@ -1,0 +1,38 @@
+{
+  "name": "downloads-organizer",
+  "version": "1.0.0",
+  "description": "A desktop application for monitoring and automatically organizing downloaded files.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build" : {
+    "appId" : "com.codolt.downloadsorganizer",
+    "productName" : "CODOLT Downloads Organizer",
+    "directories" : {
+      "output" : "release"
+    },
+    "files" : [ "src/**/*", "package.json"],
+    "win" : {
+       "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CODOLT Downloads Organizer"
+    }
+  },
+  "keywords": [],
+  "author": "CODOLT",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
